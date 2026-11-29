@@ -2,6 +2,14 @@
 
 All notable changes to this port are documented here.
 
+## [3.3.16] — 2026-11-29
+
+### Fixed
+
+- Container app window was too small. It now opens at **760 × 820** with a
+  **640 × 700** minimum, and the support card uses the extra width.
+- Version alignment for the app, appex and Safari extension (`3.3.16`).
+
 ## [3.3.15] — 2026-11-29
 
 ### Added
