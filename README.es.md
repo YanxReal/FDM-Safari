@@ -149,7 +149,7 @@ Descarga la última build desde [Releases](https://github.com/YanxReal/FDM-Safar
 
 | Asset | Uso |
 |---|---|
-| `FDM-Safari-1.0.0-macOS.zip` | App portable — descomprime y mueve `FDM Safari.app` a `/Applications` |
+| `FDM-Safari-1.0.1-macOS.zip` | App portable — descomprime y mueve `FDM Safari.app` a `/Applications` |
 | `SHA256SUMS.txt` | Checksums opcionales del release |
 
 1. Descomprime el release y mueve **FDM Safari.app** a `/Applications`.
@@ -207,7 +207,7 @@ O usa el `Makefile`:
 
 ```bash
 make build      # build Debug
-make release    # Release + Dist/FDM-Safari-1.0.0-macOS.zip
+make release    # Release + Dist/FDM-Safari-1.0.1-macOS.zip
 make check      # regenerar worker + comprobar sintaxis JS
 make open       # abrir el proyecto Xcode
 ```

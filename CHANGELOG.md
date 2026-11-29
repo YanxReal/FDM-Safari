@@ -2,6 +2,19 @@
 
 All notable changes to this port are documented here.
 
+## [1.0.1] — 2026-11-29
+
+### Fixed
+
+- Popup could throw
+  `TypeError: undefined is not an object (evaluating 'this.settings.browser')`
+  when it was opened before the FDM native settings handshake completed.
+  The popup now retries the settings, build-version and pause-state queries,
+  waits for both settings and build version before showing the controls, and
+  shows a loading state instead of crashing.
+- Background settings responses now return `null` instead of `undefined` when
+  the native host is not ready yet.
+
 ## [1.0.0] — 2026-11-29
 
 Initial public release of the Safari port, based on the Free Download Manager

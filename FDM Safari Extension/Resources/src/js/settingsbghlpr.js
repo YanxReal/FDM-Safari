@@ -13,10 +13,10 @@ FdmSettingsPageHelper.prototype.initialize = function()
 FdmSettingsPageHelper.prototype.onMessage = function(request, sender, sendResponse)
 {
     if (request.type === "get_settings_for_page") {
-        sendResponse(this.fdmExt.settings);
+        sendResponse(this.fdmExt.settings || null);
     }
     if (request.type === "get_build_version_for_page") {
-        sendResponse(this.fdmExt.buildVersion);
+        sendResponse(this.fdmExt.buildVersion || null);
     }
     if (request.type === "change_active_tab_in_skip_list") {
         this.changeActiveTabInSkipList(request.checked);

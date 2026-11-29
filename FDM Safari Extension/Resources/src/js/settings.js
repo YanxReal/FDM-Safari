@@ -7,6 +7,10 @@ function FDMsettings(){
     this.skipHosts = [];
     this.activeTabInSkipList = false;
     this.pauseCatchingForAllSites = false;
+    this.settingsLoaded = false;
+    this.settingsRetryCount = 0;
+    this.buildRetryCount = 0;
+    this.pauseRetryCount = 0;
 }
 
 function fdmOpenExternal(url) {
@@ -22,12 +26,54 @@ function fdmOpenExternal(url) {
 
 FDMsettings.prototype.initialize = function () {
 
-    window.browser.runtime.sendMessage({type: "get_settings_for_page"}, this.onGotSettings.bind(this));
-    window.browser.runtime.sendMessage({type: "get_build_version_for_page"}, this.onGotBuildVersion.bind(this));
-    window.browser.runtime.sendMessage({type: "get_pause_on_all_sites_flag"}, this.onGotPauseOnAllSites.bind(this));
+    this.requestSettings();
     this.refreshSafariStatus();
     i18nHelper.localizePage();
     this.addEventListeners();
+};
+
+FDMsettings.prototype.requestSettings = function () {
+    window.browser.runtime.sendMessage({type: "get_settings_for_page"}, function (settings) {
+        var failed = window.browser.runtime.lastError ||
+            !settings || !settings.browser || !settings.browser.monitor;
+        if (failed) {
+            if (++this.settingsRetryCount < 40) {
+                setTimeout(this.requestSettings.bind(this), 300);
+            } else {
+                this.setStatus("FDM settings unavailable", "warn");
+            }
+            return;
+        }
+
+        this.settingsRetryCount = 0;
+        this.onGotSettings(settings);
+    }.bind(this));
+};
+
+FDMsettings.prototype.requestBuildVersion = function () {
+    window.browser.runtime.sendMessage({type: "get_build_version_for_page"}, function (buildVersion) {
+        if (window.browser.runtime.lastError || !buildVersion) {
+            if (++this.buildRetryCount < 20) {
+                setTimeout(this.requestBuildVersion.bind(this), 300);
+            }
+            return;
+        }
+        this.buildRetryCount = 0;
+        this.onGotBuildVersion(buildVersion);
+    }.bind(this));
+};
+
+FDMsettings.prototype.requestPauseState = function () {
+    window.browser.runtime.sendMessage({type: "get_pause_on_all_sites_flag"}, function (paused) {
+        if (window.browser.runtime.lastError || typeof paused !== "boolean") {
+            if (++this.pauseRetryCount < 20) {
+                setTimeout(this.requestPauseState.bind(this), 300);
+            }
+            return;
+        }
+        this.pauseRetryCount = 0;
+        this.onGotPauseOnAllSites(paused);
+    }.bind(this));
 };
 
 FDMsettings.prototype.refreshSafariStatus = function () {
@@ -54,9 +100,17 @@ FDMsettings.prototype.setStatus = function (text, className) {
 };
 
 FDMsettings.prototype.onGotSettings = function (settings) {
+    if (!settings || !settings.browser || !settings.browser.monitor) {
+        this.setStatus("Waiting for FDM settings…", "warn");
+        return;
+    }
+
     this.settings = settings;
+    this.settingsLoaded = true;
     this.skipServersEnabled = this.settings.browser.monitor.skipServersEnabled === "1";
     this.skipHosts = fdmExtUtils.skipServers2array(this.settings.browser.monitor.skipServers);
+    this.requestBuildVersion();
+    this.requestPauseState();
     this.checkCurrentUrlInSkipList();
 };
 
@@ -131,6 +185,8 @@ FDMsettings.prototype.onManualDownloadClick = function () {
 };
 
 FDMsettings.prototype.clickActiveTabInSkipList = function () {
+    if (!this.settingsLoaded)
+        return;
     this.activeTabInSkipList = !this.activeTabInSkipList;
     window.browser.runtime.sendMessage({type: "change_active_tab_in_skip_list", checked: this.activeTabInSkipList});
     this.updatePageState();
@@ -165,7 +221,20 @@ FDMsettings.prototype.checkCurrentUrlInSkipList = function () {
 
 FDMsettings.prototype.updatePageState = function () {
 
-    document.getElementById('fdm_loading').style.display = "none";
+    var loading = document.getElementById('fdm_loading');
+    var settings = document.getElementById('fdm_settings');
+    var options = document.getElementById('optionsLink');
+    var update = document.getElementById('fdm_update');
+
+    if (!this.settingsLoaded || !this.buildVersion) {
+        loading.style.display = "block";
+        settings.style.display = "none";
+        options.style.display = "none";
+        update.style.display = "none";
+        return;
+    }
+
+    loading.style.display = "none";
     if (this.activeTabInSkipList) {
         document.getElementById('activeTabInSkipList').classList.add('checked');
     } else {
@@ -177,14 +246,14 @@ FDMsettings.prototype.updatePageState = function () {
         document.getElementById('pauseCatchingForAllSites').classList.remove('checked')
     }
 
-    if (!this.buildVersion || this.buildVersion.old) {
-        document.getElementById('fdm_settings').style.display = "none";
-        document.getElementById('optionsLink').style.display = "none";
-        document.getElementById('fdm_update').style.display = "block";
+    if (this.buildVersion.old) {
+        settings.style.display = "none";
+        options.style.display = "none";
+        update.style.display = "block";
     } else {
-        document.getElementById('fdm_update').style.display = "none";
-        document.getElementById('fdm_settings').style.display = "block";
-        document.getElementById('optionsLink').style.display = "block";
+        update.style.display = "none";
+        settings.style.display = "block";
+        options.style.display = "block";
     }
 };
 
