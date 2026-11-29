@@ -8,11 +8,12 @@
 [![Manifest V3](https://img.shields.io/badge/WebExtension-Manifest_V3-4285F4)](#-cómo-funciona)
 [![Swift 5](https://img.shields.io/badge/Swift-5-F05138?logo=swift&logoColor=white)](https://swift.org)
 [![Checks](https://github.com/YanxReal/FDM-Safari/actions/workflows/checks.yml/badge.svg)](https://github.com/YanxReal/FDM-Safari/actions/workflows/checks.yml)
+[![GitHub stars](https://img.shields.io/github/stars/YanxReal/FDM-Safari?style=social)](https://github.com/YanxReal/FDM-Safari)
 [![License: Proprietary](https://img.shields.io/badge/License-Proprietary-red.svg)](LICENSE)
 
 > 🌐 **Idioma:** [English](README.md) | **Español**
 
-[Vista general](#-vista-general) • [Funciones](#-funciones) • [Capturas](#-capturas) • [Cómo funciona](#-cómo-funciona) • [Requisitos](#-requisitos) • [Descarga e instalación](#-descarga-e-instalación) • [Compilar](#-compilar) • [Estructura](#-estructura-del-proyecto) • [Limitaciones](#-limitaciones-de-safari) • [Problemas](#-solución-de-problemas) • [Seguridad](#-seguridad) • [Roadmap](#-roadmap) • [Contribuir](#-contribuir) • [Licencia](#-licencia)
+[Vista general](#-vista-general) • [Funciones](#-funciones) • [Capturas](#-capturas) • [Cómo funciona](#-cómo-funciona) • [Requisitos](#-requisitos) • [Descarga e instalación](#-descarga-e-instalación) • [Compilar](#-compilar) • [Estructura](#-estructura-del-proyecto) • [Limitaciones](#-limitaciones-de-safari) • [Problemas](#-solución-de-problemas) • [Seguridad](#-seguridad) • [Roadmap](#-roadmap) • [Apoyar](#-apoyar) • [Contribuir](#-contribuir) • [Licencia](#-licencia)
 
 ---
 
@@ -31,9 +32,10 @@
 11. [Solución de problemas](#-solución-de-problemas)
 12. [Seguridad](#-seguridad)
 13. [Roadmap](#-roadmap)
-14. [Contribuir](#-contribuir)
-15. [Licencia](#-licencia)
-16. [Agradecimientos](#-agradecimientos)
+14. [Apoyar](#-apoyar)
+15. [Contribuir](#-contribuir)
+16. [Licencia](#-licencia)
+17. [Agradecimientos](#-agradecimientos)
 
 ---
 
@@ -84,7 +86,11 @@ Safari tampoco permite que una extensión web lance un host nativo externo. Por 
 |---|---|
 | <img src="docs/images/popup.png" width="360" alt="Popup de FDM Safari" /> | <img src="docs/images/handoff.png" width="620" alt="Handoff de FDM Safari" /> |
 
-El popup muestra estado del host nativo, versión de FDM, auto-captura, acción para la página actual, URL manual, pausa/skip y opciones de FDM. La página de handoff es lo que Safari muestra en lugar de iniciar su propia descarga.
+<p align="center">
+  <img src="docs/images/container-app.png" width="520" alt="App contenedora de FDM Safari" />
+</p>
+
+El popup muestra estado del host nativo, versión de FDM, auto-captura, acción para la página actual, URL manual, pausa/skip, opciones de FDM y los botones de apoyo en GitHub. La página de handoff es lo que Safari muestra en lugar de iniciar su propia descarga. La app contenedora arranca el puente y enlaza al mismo repositorio.
 
 ---
 
@@ -143,7 +149,7 @@ Descarga la última build desde [Releases](https://github.com/YanxReal/FDM-Safar
 
 | Asset | Uso |
 |---|---|
-| `FDM-Safari-3.3.14-macOS.zip` | App portable — descomprime y mueve `FDM Safari.app` a `/Applications` |
+| `FDM-Safari-3.3.15-macOS.zip` | App portable — descomprime y mueve `FDM Safari.app` a `/Applications` |
 | `SHA256SUMS.txt` | Checksums opcionales del release |
 
 1. Descomprime el release y mueve **FDM Safari.app** a `/Applications`.
@@ -201,7 +207,7 @@ O usa el `Makefile`:
 
 ```bash
 make build      # build Debug
-make release    # Release + Dist/FDM-Safari-3.3.14-macOS.zip
+make release    # Release + Dist/FDM-Safari-3.3.15-macOS.zip
 make check      # regenerar worker + comprobar sintaxis JS
 make open       # abrir el proyecto Xcode
 ```
@@ -298,6 +304,17 @@ Reporta problemas de seguridad de forma privada según [SECURITY.md](SECURITY.md
 - [ ] Investigar una arquitectura totalmente sandboxed con un helper sin perder funciones nativas.
 
 ---
+
+## 💛 Apoyar
+
+FDM Safari es un port gratuito y no oficial mantenido en tiempo libre. Si te ahorra tiempo:
+
+- ⭐ **Dale una estrella al repo:** [github.com/YanxReal/FDM-Safari](https://github.com/YanxReal/FDM-Safari)
+- 🐛 **Reporta un bug:** [abre un issue](https://github.com/YanxReal/FDM-Safari/issues/new/choose)
+- 📣 **Compártelo** con otro usuario de Safari + FDM.
+
+El popup de Safari y la app contenedora incluyen estos enlaces. No hay versión
+de pago ni donación obligatoria. Consulta [SUPPORT.md](SUPPORT.md).
 
 ## 🤝 Contribuir
 

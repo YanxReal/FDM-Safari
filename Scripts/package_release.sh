@@ -31,12 +31,12 @@ ditto "$APP" "$DIST_DIR/$APP_NAME.app"
 pluginkit -r "$APP/Contents/PlugIns/FDM Safari Extension.appex" 2>/dev/null || true
 
 codesign --verify --deep --strict --verbose=2 "$DIST_DIR/$APP_NAME.app"
-rm -f "$DIST_DIR/FDM-Safari-3.3.14-macOS.zip"
-COPYFILE_DISABLE=1 ditto -c -k --norsrc --keepParent "$DIST_DIR/$APP_NAME.app" "$DIST_DIR/FDM-Safari-3.3.14-macOS.zip"
+rm -f "$DIST_DIR/FDM-Safari-3.3.15-macOS.zip"
+COPYFILE_DISABLE=1 ditto -c -k --norsrc --keepParent "$DIST_DIR/$APP_NAME.app" "$DIST_DIR/FDM-Safari-3.3.15-macOS.zip"
 
 echo
 echo "Built: $DIST_DIR/$APP_NAME.app"
-echo "Zip:   $DIST_DIR/FDM-Safari-3.3.14-macOS.zip"
+echo "Zip:   $DIST_DIR/FDM-Safari-3.3.15-macOS.zip"
 echo
 echo "Install with:"
 echo "  ditto \"$DIST_DIR/$APP_NAME.app\" \"/Applications/$APP_NAME.app\""

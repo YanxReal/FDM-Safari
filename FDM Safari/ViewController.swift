@@ -43,14 +43,20 @@ class ViewController: NSViewController, WKNavigationDelegate, WKScriptMessageHan
     }
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-        if (message.body as! String != "open-preferences") {
-            return;
+        if let command = message.body as? String, command == "open-preferences" {
+            SFSafariApplication.showPreferencesForExtension(withIdentifier: extensionBundleIdentifier) { error in
+                if let error {
+                    NSLog("Could not open Safari extension preferences: %@", error.localizedDescription)
+                }
+            }
+            return
         }
 
-        SFSafariApplication.showPreferencesForExtension(withIdentifier: extensionBundleIdentifier) { error in
-            if let error {
-                NSLog("Could not open Safari extension preferences: %@", error.localizedDescription)
-            }
+        if let payload = message.body as? [String: Any],
+           payload["action"] as? String == "open-url",
+           let value = payload["url"] as? String,
+           let url = URL(string: value) {
+            NSWorkspace.shared.open(url)
         }
     }
 

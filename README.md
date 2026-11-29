@@ -8,11 +8,12 @@
 [![Manifest V3](https://img.shields.io/badge/WebExtension-Manifest_V3-4285F4)](#-how-it-works)
 [![Swift 5](https://img.shields.io/badge/Swift-5-F05138?logo=swift&logoColor=white)](https://swift.org)
 [![Checks](https://github.com/YanxReal/FDM-Safari/actions/workflows/checks.yml/badge.svg)](https://github.com/YanxReal/FDM-Safari/actions/workflows/checks.yml)
+[![GitHub stars](https://img.shields.io/github/stars/YanxReal/FDM-Safari?style=social)](https://github.com/YanxReal/FDM-Safari)
 [![License: Proprietary](https://img.shields.io/badge/License-Proprietary-red.svg)](LICENSE)
 
 > 🌐 **Language:** **English** | [Español](README.es.md)
 
-[Overview](#-overview) • [Features](#-features) • [Screenshots](#-screenshots) • [How it works](#-how-it-works) • [Requirements](#-requirements) • [Download & install](#-download--install) • [Build from source](#-build-from-source) • [Project structure](#-project-structure) • [Safari limitations](#-safari-limitations) • [Troubleshooting](#-troubleshooting) • [Security](#-security) • [Roadmap](#-roadmap) • [Contributing](#-contributing) • [License](#-license)
+[Overview](#-overview) • [Features](#-features) • [Screenshots](#-screenshots) • [How it works](#-how-it-works) • [Requirements](#-requirements) • [Download & install](#-download--install) • [Build from source](#-build-from-source) • [Project structure](#-project-structure) • [Safari limitations](#-safari-limitations) • [Troubleshooting](#-troubleshooting) • [Security](#-security) • [Roadmap](#-roadmap) • [Support](#-support) • [Contributing](#-contributing) • [License](#-license)
 
 ---
 
@@ -31,9 +32,10 @@
 11. [Troubleshooting](#-troubleshooting)
 12. [Security](#-security)
 13. [Roadmap](#-roadmap)
-14. [Contributing](#-contributing)
-15. [License](#-license)
-16. [Acknowledgements](#-acknowledgements)
+14. [Support](#-support)
+15. [Contributing](#-contributing)
+16. [License](#-license)
+17. [Acknowledgements](#-acknowledgements)
 
 ---
 
@@ -84,7 +86,11 @@ Safari also does not let a web extension launch an external native host. The Xco
 |---|---|
 | <img src="docs/images/popup.png" width="360" alt="FDM Safari popup" /> | <img src="docs/images/handoff.png" width="620" alt="FDM Safari download handoff" /> |
 
-The popup shows native-host status, FDM version, auto-capture state, the current-page action, a manual URL field, pause/skip controls and FDM options. The handoff page is what Safari shows instead of starting its own download.
+<p align="center">
+  <img src="docs/images/container-app.png" width="520" alt="FDM Safari container app" />
+</p>
+
+The popup shows native-host status, FDM version, auto-capture state, the current-page action, a manual URL field, pause/skip controls, FDM options and the GitHub support buttons. The handoff page is what Safari shows instead of starting its own download. The container app starts the bridge and links to the same repository.
 
 ---
 
@@ -143,7 +149,7 @@ Grab the latest build from [Releases](https://github.com/YanxReal/FDM-Safari/rel
 
 | Asset | Use |
 |---|---|
-| `FDM-Safari-3.3.14-macOS.zip` | Portable app bundle — unzip and move `FDM Safari.app` to `/Applications` |
+| `FDM-Safari-3.3.15-macOS.zip` | Portable app bundle — unzip and move `FDM Safari.app` to `/Applications` |
 | `SHA256SUMS.txt` | Optional checksum file attached to the release |
 
 1. Unzip the release and move **FDM Safari.app** to `/Applications`.
@@ -201,7 +207,7 @@ Or use the `Makefile`:
 
 ```bash
 make build      # Debug build
-make release    # Release + Dist/FDM-Safari-3.3.14-macOS.zip
+make release    # Release + Dist/FDM-Safari-3.3.15-macOS.zip
 make check      # rebuild worker + node syntax check
 make open       # open the Xcode project
 ```
@@ -300,6 +306,18 @@ Report security issues privately as described in [SECURITY.md](SECURITY.md).
 - [ ] Investigate a fully sandboxed helper architecture without losing native FDM features.
 
 ---
+
+## 💛 Support
+
+FDM Safari is a free, unofficial port maintained in spare time. If it saves you
+time:
+
+- ⭐ **Star the repository:** [github.com/YanxReal/FDM-Safari](https://github.com/YanxReal/FDM-Safari)
+- 🐛 **Report a bug:** [open an issue](https://github.com/YanxReal/FDM-Safari/issues/new/choose)
+- 📣 **Share it** with another Safari + FDM user.
+
+The Safari popup and the container app both include these links. There is no
+paid tier and no donation requirement. See [SUPPORT.md](SUPPORT.md).
 
 ## 🤝 Contributing
 

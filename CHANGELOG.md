@@ -2,6 +2,23 @@
 
 All notable changes to this port are documented here.
 
+## [3.3.15] — 2026-11-29
+
+### Added
+
+- Support card in the Safari popup: **Star on GitHub**, **Report an issue** and
+  the public repository URL.
+- Matching support section in the container app, with native `NSWorkspace`
+  opening of the repository and issue tracker.
+- Bilingual README support section, `SUPPORT.md`, stars badge and release
+  metadata for the public GitHub repository.
+
+### Changed
+
+- Port version bumped to **3.3.15** (still based on upstream FDM extension
+  3.3.14).
+- Release asset and package script now use `FDM-Safari-3.3.15-macOS.zip`.
+
 ## [3.3.14] — 2026-11-29
 
 ### Added

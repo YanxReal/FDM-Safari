@@ -43,3 +43,51 @@ body.state-off :is(.state-on, .state-unknown) {
 button {
     font-size: 1em;
 }
+
+.support {
+    width: min(420px, 100%);
+    margin-top: 4px;
+    padding-top: 18px;
+    border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.support h2 {
+    margin: 0 0 6px;
+    font: -apple-system-short-headline;
+}
+
+.support p {
+    margin: 0 0 12px;
+    color: color-mix(in srgb, currentColor 62%, transparent);
+}
+
+.support-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.support-actions button {
+    min-width: 130px;
+    padding: 7px 14px;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.support-primary {
+    background: #24292f;
+    color: #fff;
+}
+
+.support-secondary {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    color: inherit;
+}
+
+.repo-url {
+    margin-top: 12px !important;
+    margin-bottom: 0 !important;
+    font-size: .85em;
+    opacity: .7;
+}

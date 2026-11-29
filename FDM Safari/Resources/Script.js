@@ -19,4 +19,17 @@ function openPreferences() {
     webkit.messageHandlers.controller.postMessage("open-preferences");
 }
 
+function openExternal(url) {
+    webkit.messageHandlers.controller.postMessage({ action: "open-url", url: url });
+}
+
 document.querySelector("button.open-preferences").addEventListener("click", openPreferences);
+
+var repoUrl = "https://github.com/YanxReal/FDM-Safari";
+var issuesUrl = repoUrl + "/issues/new/choose";
+document.querySelector("button.open-repo").addEventListener("click", function () {
+    openExternal(repoUrl);
+});
+document.querySelector("button.open-issues").addEventListener("click", function () {
+    openExternal(issuesUrl);
+});

@@ -1,9 +1,23 @@
 
+var FDM_REPO_URL = "https://github.com/YanxReal/FDM-Safari";
+var FDM_ISSUES_URL = FDM_REPO_URL + "/issues/new/choose";
+
 function FDMsettings(){
     this.settings = {};
     this.skipHosts = [];
     this.activeTabInSkipList = false;
     this.pauseCatchingForAllSites = false;
+}
+
+function fdmOpenExternal(url) {
+    try {
+        var pending = window.browser.tabs.create({ url: url });
+        if (pending && typeof pending.catch === "function")
+            pending.catch(function() {});
+    } catch (e) {
+        try { window.open(url, "_blank"); } catch (e2) {}
+    }
+    try { window.close(); } catch (e) {}
 }
 
 FDMsettings.prototype.initialize = function () {
@@ -77,6 +91,14 @@ FDMsettings.prototype.addEventListeners = function () {
                 this.onManualDownloadClick();
         }.bind(this));
     }
+
+    var githubButton = document.getElementById('githubButton');
+    if (githubButton)
+        githubButton.addEventListener('click', function () { fdmOpenExternal(FDM_REPO_URL); });
+
+    var issuesButton = document.getElementById('issuesButton');
+    if (issuesButton)
+        issuesButton.addEventListener('click', function () { fdmOpenExternal(FDM_ISSUES_URL); });
 };
 
 FDMsettings.prototype.onDownloadPageClick = function () {

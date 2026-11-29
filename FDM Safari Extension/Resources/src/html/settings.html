@@ -94,6 +94,49 @@
             padding: 4px 8px;
         }
 
+        .support-card {
+            padding: 10px 10px 12px;
+        }
+        .support-title {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+        .support-copy {
+            color: #6b7782;
+            font-size: 11px;
+            line-height: 1.35;
+            margin-bottom: 8px;
+        }
+        .support-actions {
+            display: flex;
+            gap: 6px;
+        }
+        .support-actions button {
+            flex: 1;
+            padding: 6px 7px;
+            border: 0;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        #githubButton {
+            background: #24292f;
+            color: #fff;
+        }
+        #issuesButton {
+            background: #e8edf2;
+            color: #24313d;
+        }
+        .support-url {
+            margin-top: 7px;
+            color: #7b8794;
+            font-size: 10px;
+            text-align: center;
+            word-break: break-all;
+        }
+
         hr { border: 0; height: 0; border-top: 1px solid rgba(0, 0, 0, 0.2); }
     </style>
 
@@ -146,6 +189,16 @@
             <div class="menu-entry" id="feedbackLink">
                 <span class="txt" data-i18n="settings_help_and_feedback">Help and Feedback</span>
             </div>
+        </div>
+        <hr />
+        <div class="support-card">
+            <div class="support-title">Support FDM Safari</div>
+            <div class="support-copy">If this port saves you time, star the repository or report an issue.</div>
+            <div class="support-actions">
+                <button id="githubButton">Star on GitHub</button>
+                <button id="issuesButton">Report an issue</button>
+            </div>
+            <div class="support-url">github.com/YanxReal/FDM-Safari</div>
         </div>
     </div>
 </div>
