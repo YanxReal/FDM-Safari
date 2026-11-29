@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Free Download Manager</title>
+    <style>
+        :root { color-scheme: light dark; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f3f5f7;
+            color: #18202a;
+            font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .card {
+            width: min(560px, calc(100vw - 40px));
+            background: #fff;
+            border: 1px solid #dbe2e8;
+            border-radius: 14px;
+            box-shadow: 0 16px 44px rgba(20, 35, 55, .12);
+            padding: 28px;
+        }
+        .head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+        .head img { width: 44px; height: 44px; }
+        h1 { font-size: 19px; margin: 0; letter-spacing: -.2px; }
+        .sub { color: #61707e; margin: 2px 0 0; font-size: 12px; }
+        #status { font-size: 15px; font-weight: 600; margin: 18px 0 8px; }
+        #detail { color: #61707e; margin: 0 0 16px; }
+        #url {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            max-height: 160px;
+            overflow: auto;
+            margin: 0 0 18px;
+            padding: 10px 12px;
+            border: 1px solid #e1e7ec;
+            border-radius: 8px;
+            background: #f7f9fa;
+            color: #45515c;
+            font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        button {
+            appearance: none;
+            border: 0;
+            border-radius: 8px;
+            padding: 9px 16px;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        #browserButton { background: #e8edf2; color: #24313d; }
+        #closeButton { background: #0b84e0; color: #fff; }
+        .hidden { display: none !important; }
+        .ok { color: #167347; }
+        .warn { color: #9a5b00; }
+        @media (prefers-color-scheme: dark) {
+            body { background: #12171c; color: #e8eef4; }
+            .card { background: #1b2229; border-color: #2d3842; box-shadow: none; }
+            .sub, #detail { color: #9aa8b4; }
+            #url { background: #141a20; border-color: #2b353e; color: #b8c4ce; }
+            #browserButton { background: #2b353e; color: #e8eef4; }
+            #closeButton { background: #0b84e0; }
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <div class="head">
+            <img src="/assets/images/fdm48.png" alt="">
+            <div>
+                <h1>Free Download Manager</h1>
+                <p class="sub">Safari download handoff</p>
+            </div>
+        </div>
+        <p id="status">Preparing download…</p>
+        <p id="detail">Checking your Free Download Manager connection.</p>
+        <pre id="url"></pre>
+        <div class="actions">
+            <button id="browserButton">Open in Safari instead</button>
+            <button id="closeButton">Close tab</button>
+        </div>
+    </main>
+    <script src="/src/js/download-handoff.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Share cookies with Free Download Manager?</title>
+    <link rel="stylesheet" href="../css/cookie-permission.css">
+</head>
+<body>
+    <main>
+        <h1>Share cookies with Free Download Manager?</h1>
+        <p>Free Download Manager is requesting cookies for:</p>
+        <p id="origin"></p>
+        <p>Cookies may include your sign-in session and allow Free Download Manager
+            to download files using your account on this website.</p>
+        <p>Allow sharing for this request only?</p>
+        <p id="status" role="status">Loading request…</p>
+        <div>
+            <button id="deny" disabled>Deny</button>
+            <button id="allow" disabled>Allow</button>
+        </div>
+    </main>
+    <script src="../js/webextension.js"></script>
+    <script src="../js/cookie-permission.js"></script>
+</body>
+</html>

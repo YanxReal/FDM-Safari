@@ -1,0 +1,24 @@
+Copyright (c) 2026 Yanx. All rights reserved.
+
+FDM Safari is an unofficial interoperability project. The original Swift
+bridge, scripts, documentation and Xcode project files in this repository are
+proprietary and may not be copied, modified, redistributed, sublicensed or used
+to create derivative works without prior written permission from the copyright
+holder, except as expressly permitted by applicable law.
+
+This repository does not grant any license or other rights to:
+
+  - Free Download Manager, its application, its native messaging host, its
+    extension code, its icons, images, fonts, translations or other assets;
+  - any third-party component listed in THIRD_PARTY_NOTICES.md.
+
+Those components remain the property of their respective owners. See
+THIRD_PARTY_NOTICES.md for details.
+
+THE SOFTWARE AND FILES ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

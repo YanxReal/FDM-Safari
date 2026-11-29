@@ -1,0 +1,8 @@
+body { margin: 0; background: #f4f5f7; color: #20252b; font: 16px/1.6 system-ui, sans-serif; }
+main { max-width: 560px; margin: 10vh auto; padding: 32px; border-radius: 12px; background: white; }
+h1 { font-size: 24px; line-height: 1.3; }
+#origin { font-weight: bold; overflow-wrap: anywhere; }
+button { padding: 10px 24px; margin-right: 12px; font: inherit; cursor: pointer; }
+#allow { background: #1768ac; color: white; border: 2px solid #1768ac; border-radius: 4px; }
+button:focus-visible { outline: 3px solid #b26700; outline-offset: 3px; }
+button:disabled { opacity: .5; cursor: default; }

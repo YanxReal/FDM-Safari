@@ -1,0 +1,28 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  web-extension:
+    name: Web extension bundle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build service worker
+        run: ./Scripts/build_web_extension.sh
+
+      - name: Syntax check
+        run: node --check "FDM Safari Extension/Resources/dist/js/service_worker_safari.js"
+
+      - name: Ensure only English locale ships
+        run: |
+          test -f "FDM Safari Extension/Resources/_locales/en/messages.json"
+          test "$(find 'FDM Safari Extension/Resources/_locales' -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')" = "1"

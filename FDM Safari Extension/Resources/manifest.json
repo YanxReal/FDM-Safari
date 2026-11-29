@@ -1,0 +1,44 @@
+{
+   "action": {
+      "default_icon": {
+         "128": "assets/images/fdm128.png",
+         "16": "assets/images/fdm16.png",
+         "32": "assets/images/fdm32.png",
+         "48": "assets/images/fdm48.png",
+         "64": "assets/images/fdm64.png",
+         "96": "assets/images/fdm96.png"
+      },
+      "default_popup": "src/html/settings.html",
+      "default_title": "Free Download Manager extension"
+   },
+   "author": "FreeDownloadManager.ORG",
+   "background": {
+      "service_worker": "dist/js/service_worker_safari.js"
+   },
+   "content_scripts": [ {
+      "all_frames": true,
+      "js": [ "src/js/webextension.js", "src/js/youtubeutils.js", "src/js/contextmenuhlpr.js", "src/js/fdmschemecatch.js", "src/js/fdmdownloadcatch.js" ],
+      "matches": [ "*://*/*" ],
+      "run_at": "document_start"
+   } ],
+   "content_security_policy": {
+      "extension_pages": "script-src 'self'; object-src 'self';"
+   },
+   "default_locale": "en",
+   "description": "__MSG_appDesc__",
+   "homepage_url": "https://www.freedownloadmanager.org",
+   "host_permissions": [ "\u003Call_urls>" ],
+   "icons": {
+      "128": "assets/images/fdm128.png",
+      "16": "assets/images/fdm16.png",
+      "32": "assets/images/fdm32.png",
+      "48": "assets/images/fdm48.png",
+      "64": "assets/images/fdm64.png",
+      "96": "assets/images/fdm96.png"
+   },
+   "manifest_version": 3,
+   "name": "__MSG_appName__",
+   "permissions": [ "cookies", "webRequest", "declarativeNetRequest", "declarativeNetRequestWithHostAccess", "nativeMessaging", "contextMenus", "activeTab", "storage", "tabs", "alarms", "scripting" ],
+   "short_name": "__MSG_appShortName__",
+   "version": "3.3.14"
+}

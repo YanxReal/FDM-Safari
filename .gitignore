@@ -1,0 +1,17 @@
+# Xcode
+/Build/
+DerivedData/
+/build-release/
+xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.xcscmblueprint
+
+# Local-only reference material (original upstream extension)
+/Reference/
+
+# Local release output (use GitHub Releases)
+/Dist/
+
+# macOS
+.DS_Store
