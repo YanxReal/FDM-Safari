@@ -19,8 +19,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         // cards without forcing the user to scroll on first launch.
         DispatchQueue.main.async {
             guard let window = NSApplication.shared.windows.first else { return }
-            window.minSize = NSSize(width: 640, height: 700)
-            window.setContentSize(NSSize(width: 760, height: 820))
+            window.setContentSize(NSSize(width: 520, height: 600))
             window.center()
         }
     }

@@ -4,7 +4,7 @@
 
 | Version | Supported |
 |---|---|
-| 3.3.16 Safari port | ✅ |
+| 1.0.0 Safari port | ✅ |
 | Older builds | ❌ |
 
 ## Reporting a vulnerability

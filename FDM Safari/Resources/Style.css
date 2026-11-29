@@ -45,7 +45,7 @@ button {
 }
 
 .support {
-    width: min(500px, 100%);
+    width: min(420px, 100%);
     margin-top: 4px;
     padding-top: 18px;
     border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);

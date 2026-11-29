@@ -87,7 +87,7 @@ Safari also does not let a web extension launch an external native host. The Xco
 | <img src="docs/images/popup.png" width="360" alt="FDM Safari popup" /> | <img src="docs/images/handoff.png" width="620" alt="FDM Safari download handoff" /> |
 
 <p align="center">
-  <img src="docs/images/container-app.png" width="760" alt="FDM Safari container app" />
+  <img src="docs/images/container-app.png" width="520" alt="FDM Safari container app" />
 </p>
 
 The popup shows native-host status, FDM version, auto-capture state, the current-page action, a manual URL field, pause/skip controls, FDM options and the GitHub support buttons. The handoff page is what Safari shows instead of starting its own download. The container app starts the bridge and links to the same repository.
@@ -149,7 +149,7 @@ Grab the latest build from [Releases](https://github.com/YanxReal/FDM-Safari/rel
 
 | Asset | Use |
 |---|---|
-| `FDM-Safari-3.3.16-macOS.zip` | Portable app bundle — unzip and move `FDM Safari.app` to `/Applications` |
+| `FDM-Safari-1.0.0-macOS.zip` | Portable app bundle — unzip and move `FDM Safari.app` to `/Applications` |
 | `SHA256SUMS.txt` | Optional checksum file attached to the release |
 
 1. Unzip the release and move **FDM Safari.app** to `/Applications`.
@@ -207,7 +207,7 @@ Or use the `Makefile`:
 
 ```bash
 make build      # Debug build
-make release    # Release + Dist/FDM-Safari-3.3.16-macOS.zip
+make release    # Release + Dist/FDM-Safari-1.0.0-macOS.zip
 make check      # rebuild worker + node syntax check
 make open       # open the Xcode project
 ```

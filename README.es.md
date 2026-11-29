@@ -87,7 +87,7 @@ Safari tampoco permite que una extensión web lance un host nativo externo. Por 
 | <img src="docs/images/popup.png" width="360" alt="Popup de FDM Safari" /> | <img src="docs/images/handoff.png" width="620" alt="Handoff de FDM Safari" /> |
 
 <p align="center">
-  <img src="docs/images/container-app.png" width="760" alt="App contenedora de FDM Safari" />
+  <img src="docs/images/container-app.png" width="520" alt="App contenedora de FDM Safari" />
 </p>
 
 El popup muestra estado del host nativo, versión de FDM, auto-captura, acción para la página actual, URL manual, pausa/skip, opciones de FDM y los botones de apoyo en GitHub. La página de handoff es lo que Safari muestra en lugar de iniciar su propia descarga. La app contenedora arranca el puente y enlaza al mismo repositorio.
@@ -149,7 +149,7 @@ Descarga la última build desde [Releases](https://github.com/YanxReal/FDM-Safar
 
 | Asset | Uso |
 |---|---|
-| `FDM-Safari-3.3.16-macOS.zip` | App portable — descomprime y mueve `FDM Safari.app` a `/Applications` |
+| `FDM-Safari-1.0.0-macOS.zip` | App portable — descomprime y mueve `FDM Safari.app` a `/Applications` |
 | `SHA256SUMS.txt` | Checksums opcionales del release |
 
 1. Descomprime el release y mueve **FDM Safari.app** a `/Applications`.
@@ -207,7 +207,7 @@ O usa el `Makefile`:
 
 ```bash
 make build      # build Debug
-make release    # Release + Dist/FDM-Safari-3.3.16-macOS.zip
+make release    # Release + Dist/FDM-Safari-1.0.0-macOS.zip
 make check      # regenerar worker + comprobar sintaxis JS
 make open       # abrir el proyecto Xcode
 ```
